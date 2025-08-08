@@ -6,7 +6,7 @@
     "dev": "nodemon server",
     "start": "node server",
     "watch": "webpack --watch",
-    "build": "tsc"
+    "build": "webpack"
   },
   "keywords": [],
   "author": "",

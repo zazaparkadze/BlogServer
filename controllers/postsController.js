@@ -21,7 +21,9 @@ const createPost = async (req, res) => {
     const newPost = await Post.create(req.body);
     res.status(201).json(newPost);
   } catch (err) {
-    console.log(err);
+   // console.log(err);
+    res.status(500).json({ message: `${err}` });
+
   }
 };
 
@@ -48,7 +50,8 @@ const updatePost = async (req, res) => {
     await foundPost.save();
     res.status(201).json(foundPost);
   } catch (err) {
-    console.log(err);
+   // console.log(err);
+      res.status(500).json({ message: `${err}` });
   }
 };
 
@@ -81,12 +84,14 @@ const updatePostComments = async (req, res) => {
 };
 
 const deletePost = async (req, res) => {
-  if (!req.body?.id) res.status(400).json("post id is required");
-  const id = req.body.id;
-  const result = await Post.findOneAndDelete({ id: id }).exec();
+  if (!req.body?.id && !req.body?._id) return res.status(400).json("post id/_id is required");
+  const id = req.body.id || req.body._id;
+  const result = await Post.findOneAndDelete(
+    typeof id === "number" ? { id: id } : {_id: id }
+  ).exec();
   result
-    ? res.status(200).json(`post with id ${id} is deleted `)
-    : res.status(400).json(`no post with id ${id} was found`);
+    ? res.status(200).json(`post with id/_id ${id} is deleted `)
+    : res.status(400).json(`no post with id/_id ${id} was found`);
 };
 
 const getPost = async (req, res) => {

@@ -14,11 +14,11 @@ const createUser = async (req, res) => {
   const { usr, pwd, roles } = req.body;
   if (!usr || !pwd)
     return res.status(400).json("username and passwd are required!");
-  // check for duplicate username
+
   const duplicate = await User.findOne({ usr: usr }).exec();
   if (duplicate)
     return res.status(400).json({ message: "choose another username" });
-  // encrypt passwd
+
   try {
     const hashedPwd = await bcrypt.hash(pwd, 10);
     const newUser = await User.create({
@@ -29,14 +29,14 @@ const createUser = async (req, res) => {
     res.status(201).json(newUser);
   } catch (err) {
     res.status(400).json("user validation failed");
-    console.log(err);
+   // console.log(err);
   }
 };
 
 const updateUser = async (req, res) => {
-  console.log('user password must be updated every 6 month');
+ // console.log('user password must be updated every 6 month');
   const { usr, newPwd, roles } = req.body;
-  // newPwd verification on front-end side
+
   const result =
     roles ? 
     await User.findOneAndUpdate({ usr: usr }, { pwd: await bcrypt.hash(newPwd, 10), roles: roles }, {
@@ -68,7 +68,6 @@ const deleteUser = async (req, res) => {
 }
 const getUser = async (req, res) => {
   const _id = req.params.id;
-  console.log(req.params);
   if (!_id) return res.sendStatus(400);
   const foundUser = await User.findById({ _id: _id });
   foundUser

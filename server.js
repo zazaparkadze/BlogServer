@@ -5,9 +5,9 @@ const app = express();
 const cors = require("cors");
 const mongoose = require("mongoose");
 const connDB = require("./config/connDB");
-const { logger } = require("./middleware/logEvents");
+//const { logger } = require("./middleware/logEvents");
 const corsOptions = require("./config/corsOptions");
-const verifyJWT = require('./middleware/verifyJWT');
+//const verifyJWT = require('./middleware/verifyJWT');
 const cookieParser = require('cookie-parser');
 const errorHandler = require('./middleware/errorHandler');
 const credentials = require('./middleware/credentials');
@@ -15,7 +15,7 @@ const credentials = require('./middleware/credentials');
 const port = process.env.PORT || 3500;
 
 connDB();
-app.use(logger);
+//app.use(logger);
 app.use(credentials);
 app.use(cors(corsOptions));
 
@@ -29,18 +29,15 @@ app.use("/", require("./routes/root"));
 app.use('/auth', require('./routes/auth'));
 app.use('/logout', require('./routes/logout'));
 app.use('/refresh', require('./routes/refresh'));
-app.use('/family', require('./routes/family'));
 
-app.use('/items', require('./routes/items'));
-app.use('/posts', require('./routes/posts'));
-//app.use(verifyJWT);
-app.use('/customers', require('./routes/customers'));
 app.use('/users', require('./routes/users'));
+//app.use(verifyJWT);
+app.use('/posts', require('./routes/posts'));
+
 
 app.all("/*", (req, res) => {
-  // console.log(req.accepts('application/json'));
   res.status(404);
-  if (req.url.endsWith(".json")) {  // req.headers['content-type'] === 'application/json'
+  if (req.url.endsWith(".json")) {  
     res.json({ message: "no json file found" });
   } else if (req.url.endsWith(".txt")) {
     res.type("txt").send("no file found");
@@ -52,6 +49,9 @@ app.all("/*", (req, res) => {
 app.use(errorHandler);
 
 mongoose.connection.once("open", () => {
-  console.log("connected to MongoDB");
-  app.listen(port, () => console.log(`server is running on port ${port}`));
+ // console.log("connected to MongoDB");
+  app.listen(port
+   // ,() =>
+  //  console.log(`server is running on port ${port}`)
+  );
 });

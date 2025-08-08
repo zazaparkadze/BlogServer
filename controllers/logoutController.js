@@ -1,8 +1,7 @@
 const User = require("../model/User");
 
 const handleLogout = async (req, res) => {
-  //delete accessToken , front-end also;
-  console.log(req.cookies);
+ // console.log(req.cookies);
   const cookies = req.cookies;
   if (!cookies?.jwt) return res.sendStatus(204);
 
@@ -12,8 +11,8 @@ const handleLogout = async (req, res) => {
     if (!foundUser) {
       res.clearCookie("jwt", {
         httpOnly: true,
-        /*  sameSite: "None",
-        Secure: true, */
+          sameSite: "None",
+        Secure: true, 
         maxAge: 12 * 60 * 60 * 1000,
       });
       res.sendStatus(204);
@@ -22,11 +21,12 @@ const handleLogout = async (req, res) => {
     foundUser.refreshToken = "";
     await foundUser.save();
     res.clearCookie("jwt", {
-      httpOnly: true /* sameSite: "None", Secure: true */,
+      httpOnly: true , sameSite: "None", Secure: true 
     });
     res.status(200).send("logged out, token deleted");
   } catch (err) {
-    console.log(err);
+   // console.log(err);
+      res.status(500).json({ message: `${err}` });
   }
 };
 

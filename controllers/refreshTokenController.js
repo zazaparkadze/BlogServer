@@ -6,7 +6,6 @@ const handleRefreshToken = async (req, res) => {
   
   jwt.verify(cookies.jwt, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
     if (err) return res.sendStatus(401);
-    // send new accessToken
     const accessToken = jwt.sign(
       {
         usr: decoded.usr,
@@ -16,7 +15,7 @@ const handleRefreshToken = async (req, res) => {
       { expiresIn: '600s' }
     );
     res.status(200).json({ accessToken });
-    console.log("new accessToken sent");
+   // console.log("new accessToken sent");
   });
 
 };

@@ -16,7 +16,7 @@ const userSchema = new Schema({
     type: String,
     require: [true, "must be good password"],
   },
-  roles: { type: Array, default: [2001] },
+  roles: { type: Object, default: { "user": 2001 } },
   refreshToken: String,
 });
 

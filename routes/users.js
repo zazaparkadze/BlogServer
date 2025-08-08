@@ -7,7 +7,7 @@ const usersController = require('../controllers/usersController');
 
 router.route('/')
     .get(usersController.getAllUsers)
-    .post(verifyRoles(rolesList.admin, rolesList.editor),usersController.createUser)
+    .post(usersController.createUser)
     .put(verifyRoles(rolesList.admin, rolesList.editor),usersController.updateUser)
     .delete(verifyRoles(rolesList.admin),usersController.deleteUser);
 

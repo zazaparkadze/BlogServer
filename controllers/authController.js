@@ -3,8 +3,8 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const handleLogin = async (req, res) => {
-  console.log(req.headers);
-  console.log(req.cookies);
+  //console.log(req.headers);
+ // console.log(req.cookies);
   const { usr, pwd } = req.body;
   if (!usr || !pwd)
     return res.status(400).json("username and password are required!");
@@ -20,7 +20,7 @@ const handleLogin = async (req, res) => {
         },
         process.env.ACCESS_TOKEN_SECRET,
         {
-          expiresIn: "960s",
+          expiresIn: "1d",
         }
       );
       const refreshToken = await jwt.sign(
@@ -32,8 +32,8 @@ const handleLogin = async (req, res) => {
       );
       res.cookie("jwt", refreshToken, {
         httpOnly: true,
-        /*  sameSite: "none",
-        secure: true, */
+        sameSite: "none",
+        secure: true,
         maxAge: 12 * 60 * 60 * 1000,
       });
       res.status(200).json({ accessToken });

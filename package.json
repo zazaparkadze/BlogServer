@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node server",
     "dev": "nodemon server",
-    "build": "babel ../BlogServer -d built --copy-files",
+    "build": "babel ./ -d built --copy-files",
     "serve": "node built/server",
     "test": "jest"
   },

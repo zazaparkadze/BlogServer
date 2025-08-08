@@ -3,16 +3,21 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server",
     "start": "node server",
-    "watch": "webpack --watch",
-    "build": "babel src -d dist --copy-files"
+    "dev": "nodemon server",
+    "build": "babel ../BlogServer -d built --copy-files",
+    "serve": "node built/server",
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@babel/cli": "^7.28.0",
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "jest": "^30.0.5",
     "nodemon": "^3.1.9"
   },
   "dependencies": {
